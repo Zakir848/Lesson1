@@ -1,8 +1,11 @@
 import styled from "styled-components";
 import menuIcon from "./img/pepicons-pop--menu.png";
-import menuIconHome from "./img/lineicons--telegram.png";
+import menuIconHome from "./img/clarity--house-solid.png";
 import menuIconQuestion from "./img/pepicons-pop--question.png";
 import menuIconPartfolio from "./img/lets-icons--img-box-fill.png";
+import menuIconPages from "./img/wordpress--pages.png";
+import menuIconAbout from "./img/fluent-mdl2--work.png";
+import reactSvg from "./assets/react.svg";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./App.css";
@@ -57,11 +60,11 @@ const SidebarMenu = styled.div`
 `;
 
 const DummyHeading = styled.div`
-  font-size: 0.9rem;
+  font-size: 1rem;
   opacity: 0.8;
   margin-top: 10px;
-  padding-right: 80px;
-  text-transform: uppercase;
+  padding-right: 85px;
+  font-weight: 600
 `;
 
 const MainMenuIcon = styled.img`
@@ -82,9 +85,55 @@ const sidebarBtnStyles = `
 
 const StyledDropdownToggle = styled(DropdownToggle)`
   ${sidebarBtnStyles}
-  display: flex;
-  justify-content: space-between;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  &::after {
+    margin-left: auto !important;
+  }
+`;
+
+const DropDownContent = styled.div`
+  display-flex;
   align-items: center;
+`;
+
+const MainContent = styled.div`
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 50%;
+  min-width: 400px;
+  min-height: 50vh;
+  background-color: rgba(233, 233, 233, 0.67);
+  border-radius: 5px;
+  box-sizing: border-box;
+`;
+
+const MainContentImg = styled.img`
+  width: 30%;
+  min-width: 150px;
+  height: 30%;
+`;
+
+const MainContentFirstLine = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content:center;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 50px 0 50px 0;
+  h1 {
+    margin-left: 70px;
+    font-size: 5rem;
+  }
+`;
+
+const MainContentSecindLine = styled.div`
+  width: 100%;
 `;
 
 const MainLeftMenuButton = styled.button`
@@ -93,7 +142,7 @@ const MainLeftMenuButton = styled.button`
   cursor: pointer;
 `;
 
-const MainContainer = styled.div`
+const MainTopContainer = styled.div`
   flex: 1;
   padding: 20px;
 `;
@@ -125,10 +174,15 @@ function App() {
 
           <SidebarMenu>
             <UncontrolledDropdown nav inNavbar>
-              <StyledDropdownToggle caret>Home</StyledDropdownToggle>
+              <DropDownContent>
+                <StyledDropdownToggle caret>
+                  <MainMenuIcon src={menuIconHome} alt="" />
+                  Home
+                </StyledDropdownToggle>
+              </DropDownContent>
 
               <DropdownMenu dark style={{ width: "100%" }}>
-                <DropdownItem header>Header</DropdownItem>
+                <DropdownItem header>Salam</DropdownItem>
                 <DropdownItem>Some Action</DropdownItem>
                 <DropdownItem>Action </DropdownItem>
                 <DropdownItem divider />
@@ -138,12 +192,17 @@ function App() {
               </DropdownMenu>
             </UncontrolledDropdown>
 
-            <MainLeftMenuButton>About</MainLeftMenuButton>
+            <MainLeftMenuButton>
+              <MainMenuIcon src={menuIconAbout} alt="" />
+              About
+            </MainLeftMenuButton>
 
             <UncontrolledDropdown nav inNavbar>
               <StyledDropdownToggle caret>
-                <MainMenuIcon src={menuIconHome} alt="" />
-                Pages
+                <DropDownContent>
+                  <MainMenuIcon src={menuIconPages} alt="" />
+                  <span>Pages</span>
+                </DropDownContent>
               </StyledDropdownToggle>
 
               <DropdownMenu dark>
@@ -171,7 +230,7 @@ function App() {
             </MainLeftMenuButton>
           </SidebarMenu>
         </SidebarContainer>
-        <MainContainer>
+        <MainTopContainer>
           <Container fluid>
             <Row className="align-items-center bg-white p-3 shadow-sm rounded">
               <Col xs="9">
@@ -199,8 +258,17 @@ function App() {
                 </Nav>
               </Col>
             </Row>
+            <MainContent>
+              <MainContentFirstLine>
+                <MainContentImg src={reactSvg} alt="" />
+                <h1>reactstrap</h1>
+              </MainContentFirstLine>
+              <MainContentSecindLine>
+                <h1>Responsive Sidebar Template</h1>
+              </MainContentSecindLine>
+            </MainContent>
           </Container>
-        </MainContainer>
+        </MainTopContainer>
       </SideBarWrapper>
     </>
   );
